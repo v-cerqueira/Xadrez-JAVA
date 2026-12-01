@@ -1,144 +1,53 @@
-# Jogo de Xadrez em Java Swing
-<img width="1365" height="717" alt="image" src="https://github.com/user-attachments/assets/1a56a2e2-62fb-4a91-a300-2ec2fef29af8" />
-<img width="235" height="227" alt="image" src="https://github.com/user-attachments/assets/4e1169b7-1d90-40ac-a6bc-187a9898214e" />
-<img width="231" height="139" alt="image" src="https://github.com/user-attachments/assets/6b35c0d5-fd80-4cfd-ab92-fdfdd959cf04" />
+# Xadrez em Java
 
+Jogo de xadrez com interface Swing, organização MVC e implementações de busca para jogar contra o computador.
 
-Um jogo de xadrez completo implementado em Java usando a biblioteca Swing para interface gráfica, seguindo a arquitetura MVC (Model-View-Controller).
+**Área:** Java, orientação a objetos e inteligência artificial clássica.
 
-## Características
+## Recursos documentados
 
-- **Interface gráfica completa** com tabuleiro 8x8
-- **Todas as regras oficiais** do xadrez implementadas
-- **Arquitetura MVC** bem estruturada
-- **Movimentos especiais**: Roque, Promoção de peão
-- **Detecção de xeque e xeque-mate**
-- **Histórico de movimentos** em notação de xadrez
-- **Interface intuitiva** com destaque de movimentos possíveis
+- Tabuleiro gráfico, seleção de peças e indicação de movimentos.
+- Histórico de jogadas e identificação de xeque.
+- Implementações de IA em `ChessAI`, `IASuprema` e `IANivel8`.
+- Busca Minimax e Negamax com quiescência, conforme a documentação do projeto.
 
-## Estrutura do Projeto
+A implementação completa das regras e a força das IAs precisam de testes específicos; não há benchmark apresentado neste README.
 
-```
-src/main/java/
-├── model/
- - **Inteligência Artificial Avançada**: Duas opções de IA para jogar contra o computador
- - **Seleção de IA**: Escolha entre IA Suprema (Minimax) e IA Suprema 2 (Negamax + Quiescência) na interface
- - **Desempenho ajustável**: Profundidade da IA otimizada para velocidade e jogadas inteligentes
-│       ├── Rook.java       # Torre
-│       ├── Knight.java     # Cavalo
-│       ├── Bishop.java     # Bispo
-│       ├── Queen.java      # Rainha
-│       └── King.java       # Rei
-└── view/
-    └── ChessGUI.java       # Interface gráfica principal
-```
+## Tecnologias
 
-│   ├── IASuprema.java     # IA Minimax
-│   ├── IANivel8.java      # IA Negamax + Quiescência
-## Requisitos
+Java 11, Swing e Maven. O `pom.xml` também declara dependências de Deeplearning4j e ND4J; sua presença não comprova uso de um modelo treinado no jogo.
 
-- Java 11 ou superior
-- Maven 3.6 ou superior
+## Como executar
 
-## Como Executar
+Requer JDK 11 ou superior, Maven e ambiente gráfico.
 
-### Opção 1: Usando Maven
 ```bash
-# Compilar o projeto
-mvn clean compile
-
-# Executar o jogo
-mvn exec:java -Dexec.mainClass="view.ChessGUI"
-
-# Ou criar um JAR executável
 mvn clean package
-6. **Jogar contra IA**: Ative a IA avançada no menu e escolha o nível desejado
 java -jar target/jogo-xadrez-1.0.0.jar
 ```
 
+A classe de entrada configurada no build é `view.ChessGUI`. Também há scripts `run.bat` e `run.sh` na raiz.
 
-### Inteligência Artificial (IA)
-- **IA Suprema (Minimax)**: Analisa jogadas futuras, simula respostas do adversário e escolhe o melhor movimento.
-- **IA Suprema 2 (Negamax + Quiescência)**: Além de simular jogadas, continua analisando capturas até a posição ficar "quieta", evitando erros em trocas de peças.
-- **Função de avaliação**: Considera valor das peças, mobilidade e segurança do rei.
-- **Seleção de IA**: Menu "IA Avançada" permite alternar entre as duas IAs ou desativar.
-java -cp target/classes view.ChessGUI
- - **Menu IA Avançada**: Permite escolher entre IA Suprema, IA Suprema 2 ou desativar IA
-run.bat
+## Organização do código
 
- - **ComboBox "IA Avançada"**: Seleciona o tipo de IA para jogar contra o computador
-```
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/main/java/model/` | Tabuleiro, jogo, movimentos e algoritmos de IA |
+| `src/main/java/model/pieces/` | Tipos de peças |
+| `src/main/java/view/` | Interface Swing e imagens |
+| `img peças/` | Recursos visuais |
+| `pom.xml` | Configuração Maven |
 
- - **Algoritmos de IA clássicos**: Minimax e Negamax com busca de quiescência
-3. **Ver movimentos**: As casas possíveis serão destacadas em verde
-4. **Fazer movimento**: Clique na casa de destino
-5. **Alternar turnos**: O jogo alterna automaticamente entre brancas e pretas
+## Prévia
 
- - **IA modular**: Fácil de expandir ou ajustar algoritmos
- - **Foco didático**: Ideal para estudos e apresentações universitárias
-- **Torre**: Move horizontalmente e verticalmente
-- **Cavalo**: Move em L (2 casas + 1 casa perpendicular)
- - [ ] Melhorar função de avaliação da IA
- - [ ] Adicionar níveis de dificuldade para IA
+![Tabuleiro do jogo](https://github.com/user-attachments/assets/1a56a2e2-62fb-4a91-a300-2ec2fef29af8)
 
-### Regras Especiais
-- **Passant**: Captura especial de peão, feita quando um peão adversário avança duas casas e pode ser tomado como se tivesse andado apenas uma.
+## Próximas melhorias
 
-## Dicas para Apresentação
+- Testes de movimentos especiais e finais de partida.
+- Comparação reproduzível entre os algoritmos de busca.
+- Salvar e carregar partidas.
 
-- Explique a diferença entre as duas IAs (Minimax e Negamax + Quiescência)
-- Mostre como alternar entre elas na interface
-- Destaque a arquitetura MVC e a modularidade do código
-- Comente sobre possíveis melhorias futuras
+A documentação foi reorganizada a partir dos arquivos; compilação e execução não foram realizadas nesta revisão.
 
-## Referências
-
-- Algoritmos Minimax e Negamax: https://en.wikipedia.org/wiki/Minimax
-- Busca de quiescência: https://en.wikipedia.org/wiki/Quiescence_search
-- **Roque**: Movimento especial entre rei e torre
-- **Promoção**: Peão vira rainha ao chegar na última fileira
-- **Xeque**: Detecção automática quando o rei está em perigo
-- **Xeque-mate**: Fim do jogo quando não há escape
-
-### Interface
-- **Tabuleiro visual**: Cores alternadas para facilitar visualização
-- **Destaque de seleção**: Casa selecionada em amarelo
-- **Movimentos possíveis**: Destacados em verde
-- **Histórico**: Lista de todos os movimentos realizados
-- **Status**: Indica turno atual e estado do jogo
-
-## Controles
-
-- **Botão "Novo Jogo"**: Reinicia a partida
-- **Botão "Salvar Jogo"**: Salva o estado atual (funcionalidade futura)
-- **Botão "Carregar Jogo"**: Carrega jogo salvo (funcionalidade futura)
-
-## Tecnologias Utilizadas
-
-- **Java 11**: Linguagem de programação
-- **Java Swing**: Biblioteca para interface gráfica
-- **Maven**: Gerenciamento de dependências e build
-- **Arquitetura MVC**: Separação de responsabilidades
-
-## Desenvolvimento
-
-Este projeto foi desenvolvido seguindo boas práticas de programação:
-
-- **Código limpo** e bem documentado
-- **Separação de responsabilidades** (MVC)
-- **Tratamento de erros** adequado
-- **Interface responsiva** e intuitiva
-
-## Próximas Funcionalidades
-
-- [ ] Salvar e carregar jogos
-- [ ] Adicionar temas visuais
-- [ ] Implementar análise de posição
-
-## Contribuição
-
-Sinta-se à vontade para contribuir com melhorias, correções de bugs ou novas funcionalidades!
-
-## Licença
-
-Este projeto é de código aberto e está disponível sob a licença MIT.
+[Explorar outros projetos](https://github.com/v-cerqueira/vcerqueira/blob/main/PORTFOLIO.md)
